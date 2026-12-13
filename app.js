@@ -637,8 +637,18 @@
 
   function relayLabel(item) {
     var who = LABELS[item.source] || item.source;
+    var prefix = (item.meeting_id && item.max_turns >= 2)
+      ? ("회의 " + item.turn_index + "/" + item.max_turns + " · ")
+      : "";
+    if (item.error) {
+      return "⚠️ " + prefix + who + " 실패: " + item.error;
+    }
+    var ageMin = item.created_at ? Math.floor((Date.now() - new Date(item.created_at).getTime()) / 60000) : 0;
+    if ((item.source === "pickle" && ageMin >= 6) || (item.source !== "pickle" && ageMin >= 2)) {
+      return "⏳ " + prefix + who + " 지연 중 (" + ageMin + "분째 대기)";
+    }
     if (item.meeting_id && item.max_turns >= 2) {
-      return "🤝 회의 " + item.turn_index + "/" + item.max_turns + " · " + who + "에게 전달 중";
+      return "🤝 " + prefix + who + "에게 전달 중";
     }
     return "💬 " + who + "에게 전달 중";
   }
