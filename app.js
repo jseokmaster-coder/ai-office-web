@@ -217,6 +217,19 @@
         locale: "ko",
         width: 260,
       });
+      window.setTimeout(function () {
+        var rendered = holder.querySelector("iframe, button, div[role='button']");
+        var box = rendered ? rendered.getBoundingClientRect() : null;
+        if (!box || box.height < 10) {
+          setStatus(
+            "login-status",
+            "Google 로그인 버튼을 표시하지 못했어요. 이 출처(" +
+              window.location.origin +
+              ")가 Google OAuth 클라이언트의 승인된 자바스크립트 원본에 있는지 확인해 주세요.",
+            true
+          );
+        }
+      }, 4000);
     } catch (error) {
       setStatus("login-status", "Google 로그인을 준비하지 못했어요.", true);
     }
